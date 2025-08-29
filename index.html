@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon App</title>
+    <link rel="stylesheet" href="css/estil.css" />
+</head>
+
+<body>
+    <header>
+        <div class="nav">
+            <center>
+                <div>
+                    <img src="img/International_Pokémon_logo.png" width="35%" height="15%" />
+                </div>
+            </center>
+            <ul class="nav-list centered">
+                <li><button class="btn-header" onclick="mostrarVista('inicio')">Inicio</button></li>
+                <li><button class="btn-header" onclick="mostrarVista('pokemons')">Pokémons</button></li>
+                <li><button class="btn-header" onclick="mostrarVista('simulador')">Simulador</button></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="vista">
+            <h1 class="titulo-inicio">Bienvenido al Mundo Pokémon</h1>
+            <div class="intro-text">
+                <p>
+                    Pokémon es una franquicia japonesa centrada en criaturas ficticias que los humanos capturan y
+                    entrenan para combatir entre sí.
+                </p>
+                <p>
+                    En esta página puedes explorar Pokémon, buscar por nombre o número y simular comparaciones entre dos
+                    Pokémon distintos.
+                </p>
+            </div>
+        </section>
+
+        <!-- POKÉMONS -->
+        <section id="pokemons" class="vista" style="display: none;">
+            <div class="pokemon-todos" id="listaPokemon"></div>
+            <button class="btn-cargar-mas" id="btnCargar">Cargar más</button>
+        </section>
+
+        <!-- SIMULADOR -->
+        <section id="simulador" class="vista" style="display: none;">
+            <div class="layout">
+                <!-- Izquierda -->
+                <div class="card one grande">
+                    <input type="text" id="pokemonInput1" placeholder="Nombre o Número de Pokémon" />
+                    <br /><br />
+                    <button onclick="buscarPokemon(1)">Buscar Pokémon</button>
+                    <div id="pokemonInfo1"></div>
+                </div>
+
+                <!-- Centro -->
+                <div class="simulador"></div>
+
+                <!-- Derecha -->
+                <div class="card two grande">
+                    <input type="text" id="pokemonInput2" placeholder="Nombre o Número de Pokémon" />
+                    <br /><br />
+                    <button onclick="buscarPokemon(2)">Buscar Pokémon</button>
+                    <div id="pokemonInfo2"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <p>Desarrollado por Alejandro Wagner en CTG Latam</p>
+        <p>2025</p>
+        <p>&copy Todos los derechos reservados</p>
+    </footer>
+    <script src="js/main.js"></script>
+    <script>
+        function mostrarVista(vistaId) {
+            const vistas = document.querySelectorAll(".vista");
+            vistas.forEach(v => v.style.display = "none");
+            document.getElementById(vistaId).style.display = "block";
+        }
+        // Mostrar la vista de inicio por defecto al cargar
+        window.onload = () => mostrarVista("inicio");
+    </script>
+</body>
+</html>
